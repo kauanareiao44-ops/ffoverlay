@@ -7,17 +7,13 @@ import com.google.android.gms.tasks.Tasks
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.objects.ObjectDetection
 import com.google.mlkit.vision.objects.custom.CustomObjectDetectorOptions
-import com.google.mlkit.vision.objects.custom.LocalModel
+import com.google.mlkit.vision.objects.custom.CustomObjectDetectorOptions.LocalModel
 import java.util.concurrent.TimeUnit
 
 class EnemyDetector(context: Context) {
 
     private val detector = ObjectDetection.getClient(
-        CustomObjectDetectorOptions.Builder(
-            LocalModel.Builder()
-                .setAssetFilePath("lite-model_efficientdet_lite0_detection_metadata_1 (1).tflite")
-                .build()
-        )
+        CustomObjectDetectorOptions.Builder()
             .setDetectorMode(CustomObjectDetectorOptions.STREAM_MODE)
             .enableMultipleObjects()
             .enableClassification()
