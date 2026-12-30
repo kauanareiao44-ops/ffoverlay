@@ -15,7 +15,7 @@ class EnemyDetector(context: Context) {
     private val detector = ObjectDetection.getClient(
         CustomObjectDetectorOptions.Builder(
             LocalModel.Builder()
-                .setAssetFilePath("efficientdet_lite0.tflite")
+                .setAssetFilePath("lite-model_efficientdet_lite0_detection_metadata_1 (1).tflite")
                 .build()
         )
             .setDetectorMode(CustomObjectDetectorOptions.STREAM_MODE)
